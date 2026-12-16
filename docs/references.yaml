@@ -1,14 +1,6 @@
 # Bibliography in CSL YAML (one file for all citations and languages).
-#
-# Each entry carries an explicit `citation-label`, which the alphanumeric
-# citation style (docs/assets/din_1505_2_alphanumeric.csl) prints in the text
-# and in front of the entry in the bibliography. Other eCH standards are cited
-# by number and version: [@eCH-0265:1.0.0] renders as "[eCH-0265 1.0.0]", the
-# in-text form @eCH-0265:1.0.0 as "eCH-0265 1.0.0" without the brackets
-# (docs/assets/ech_citations.lua).
-references:
 
-# --- eCH standards -----------------------------------------------------------
+references:
 
 - id: eCH-0003:11.1.0
   citation-label: eCH-0003 11.1.0
@@ -69,8 +61,6 @@ references:
   publisher: Verein eCH
   issued: 2024-04
   URL: https://www.ech.ch/de/ech/ech-0265/1.0.0
-
-# --- W3C recommendations -------------------------------------------------------
 
 - id: cyganiak2014rdf11
   citation-label: RDF
@@ -202,8 +192,6 @@ references:
   publisher: World Wide Web Consortium (W3C)
   issued: 2024-08
   URL: https://www.w3.org/TR/vocab-dcat-3/
-
-# --- Literature ----------------------------------------------------------------
 
 - id: berners2023semantic
   citation-label: Berners-Lee 2023

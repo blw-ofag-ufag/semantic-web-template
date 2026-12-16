@@ -45,7 +45,7 @@ make         # build the graph, test it and render the documentation
 | --- | --- |
 | `date`, `ech` | The eCH document: number, version, status, category, languages and the other entries of the title page. |
 | `project` | The GitHub repository and the contact. |
-| `lindas` | The named graph, the endpoint it is uploaded to, the endpoint the example queries are tested against and the query editor linked from the documentation. |
+| `lindas` | The named graph, the endpoint it is uploaded to, its public SPARQL endpoint and the query editor linked from the documentation. |
 | `dataset` | The description of the graph as a dataset: titles, descriptions, keywords, publisher, themes and terms of use. |
 
 Everything else is derived from it. `make build` generates the description of the dataset (`build/rdf/metadata.ttl`), and `make docs` generates the metadata for Quarto (`docs/_project.yml`): the eCH title page, the pages to render, the title of the website, its navigation with the language menu, and the banner shown as long as the document is not approved. The tests, the documentation generators and `make publish` read the file as well. `make check` validates it.
@@ -83,7 +83,7 @@ The Makefile hides the output of the tools. If a step fails, its log is in `buil
 | `src/python/utils/` | Tools of the template: project configuration, graph build, documentation generators, modification date. |
 | `src/sparql/inference/` | Inference rules as SPARQL updates, applied to the merged graph until nothing new is derived. |
 | `src/sparql/processing/` | SPARQL updates applied to the graph after inference, in alphabetical order. |
-| `src/sparql/queries/` | Example queries, tested against LINDAS. |
+| `src/sparql/queries/` | Example queries, tested against the built graph. |
 | `docs/` | The documentation: one folder per language and the Quarto configuration. |
 | `docs/_extensions/ech/` | The eCH layout as a Quarto extension: Lua filters, shortcodes, Typst template, styles, citation style and vocabulary. It provides the formats `ech-html`, `ech-typst`, `ech-gfm` and `ech-docx` that `docs/_quarto.yml` uses. |
 | `tests/` | The Pytest suite. |
@@ -117,8 +117,8 @@ The test suite in `tests/` has three kinds of tests:
 | Kind | What they check | Run by |
 | --- | --- | --- |
 | Offline | The sources: Turtle syntax, consistent prefixes, the project configuration, aligned translations, the structure of code lists and glossary. | `make check`, `make test` |
-| Graph | The built graph: one test per SHACL shape, and the naming conventions. | `make test` |
-| Network | Every link in the Markdown files, the example queries on LINDAS, and the differences to the template repository. | `make test` |
+| Graph | The built graph: one test per SHACL shape, the naming conventions, and the example queries of `src/sparql/queries/`. | `make test` |
+| Network | Every link in the Markdown files, and the differences to the template repository. | `make test` |
 
 A network test can fail for reasons outside the repository, for example when a linked website is unavailable.
 
@@ -133,7 +133,7 @@ LINDAS_USER=********
 LINDAS_PASSWORD=********
 ```
 
-**Automatic deployment.** GitHub Actions tests every pull request. On every push or merge to the `main` branch, it also publishes the graph to LINDAS and the documentation to GitHub Pages. For this, add the two variables as repository secrets (`Settings > Secrets and variables > Actions > New repository secret`).
+**Automatic deployment.** GitHub Actions tests every pull request. On every push or merge to the `main` branch, it also publishes the graph to LINDAS. The documentation is published to GitHub Pages when a release tag is created (a tag that starts with `v`, e.g. `v2.4.1`); on `main` it is only rendered, to show that it still builds. For the publication of the graph, add the two variables as repository secrets (`Settings > Secrets and variables > Actions > New repository secret`).
 
 **Manual deployment.** Write the two variables to a file `.env` in the root directory, without quotes. The file is ignored by Git. Then run:
 

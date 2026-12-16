@@ -39,7 +39,8 @@ QUARTO_METADATA  := $(DOCS_DIR)/_project.yml
 
 # Values of the project configuration, read when a recipe runs (the virtual
 # environment does not exist yet when Make reads this file). They can be
-# overridden on the command line, e.g. to publish to another endpoint.
+# overridden on the command line or in .env, e.g. to publish to another
+# endpoint such as the test environment of LINDAS.
 LINDAS_GRAPH       = $$($(VENV_PYTHON) $(CONFIG_SCRIPT) get lindas.graph)
 LINDAS_GRAPH_STORE = $$($(VENV_PYTHON) $(CONFIG_SCRIPT) get lindas.graph-store)
 

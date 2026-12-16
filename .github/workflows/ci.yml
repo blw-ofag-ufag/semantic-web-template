@@ -1,9 +1,17 @@
 name: CI/CD pipeline
 
+# What runs when:
+#   pull request       check, build and test
+#   push to main       check, build, test and publish the graph to LINDAS;
+#                      the documentation is rendered, but not deployed
+#   release tag (v*)   check, build and test; the documentation is rendered
+#                      and deployed to GitHub Pages
 on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
   pull_request:
 
 permissions:
@@ -61,12 +69,13 @@ jobs:
           LINDAS_PASSWORD: ${{ secrets.LINDAS_PASSWORD }}
         run: make publish
 
+      # On main, this only shows that the documentation still renders.
       - name: Build documentation page
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         run: make docs
 
       - name: Deploy documentation page
-        if: github.ref == 'refs/heads/main'
+        if: github.ref_type == 'tag'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

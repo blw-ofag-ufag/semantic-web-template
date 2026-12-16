@@ -50,7 +50,7 @@ The number and the major version determine the project namespace (see [Prefixes]
 
 **`project`: repository and contact.** The repository (`owner/name` on GitHub) gives the links of the website and, unless `homepage` is set, the landing page of the dataset (the GitHub Pages site). The contact appears on the website and in the dataset.
 
-**`lindas`: where the graph lives.** `graph` is the IRI of the named graph and of the dataset, `graph-store` the endpoint the graph is uploaded to, `sparql` the endpoint the example queries are tested against, and `yasgui` the query editor that the data model pages link to.
+**`lindas`: where the graph lives.** `graph` is the IRI of the named graph and of the dataset, `graph-store` the endpoint the graph is uploaded to, `sparql` the public SPARQL endpoint of the graph, and `yasgui` the query editor that the data model pages link to.
 
 **`dataset`: the description of the graph.** Titles, descriptions and keywords per language, the publisher, themes, terms of use and update frequency, so that the graph can be found on LINDAS and opendata.swiss. Title and description are required in every documentation language. `make build` turns this section into `build/rdf/metadata.ttl` and sets the modification date by comparing the graph with the one on LINDAS.
 
@@ -115,7 +115,7 @@ Keep `rdfs.rq`; it is maintained by the template. Its rules derive new statement
 
 ### Example queries (`src/sparql/queries/`)
 
-The test suite runs every query in this folder against LINDAS. Replace the demo query `test.rq` with queries on the project's published data. Each query must start with a descriptive `#` comment and return at least one result.
+The test suite runs every query in this folder against the built graph. Replace the demo query `test.rq` with queries on the project's data. Each query must start with a descriptive `#` comment and return at least one result.
 
 ## Adapting the documentation (`docs/`)
 
@@ -176,7 +176,7 @@ If a step fails, `build/log/` contains a log file for each step. `make clean` re
 
 ## Deployment to LINDAS
 
-The CI pipeline tests every pull request. On `main`, it also publishes the graph to LINDAS and the documentation to GitHub Pages. For this, add `LINDAS_USER` and `LINDAS_PASSWORD` as repository secrets under Settings > Secrets and variables > Actions.
+The CI pipeline tests every pull request. On `main`, it also publishes the graph to LINDAS. The documentation is published to GitHub Pages when a release tag (`v*`) is created. For the publication of the graph, add `LINDAS_USER` and `LINDAS_PASSWORD` as repository secrets under Settings > Secrets and variables > Actions.
 
 For a manual deployment, create a `.env` file in the root directory (it is ignored by Git). Do not use quotes, as the Makefile reads the values literally:
 

@@ -5,13 +5,16 @@ import pytest
 # The tests read the project configuration (project.yml) with the module that
 # the build uses as well: `import project_config`.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "python" / "utils"))
+import pyoxigraph as ox
 from rdflib import Graph
+
+import project_config
 
 # Tests that produce human-readable reports write them to this directory.
 TEST_LOG_DIR = Path("build/test")
 
 # Tests that use one of these fixtures need the graph built by `make build`.
-GRAPH_FIXTURES = {"final_graph", "shacl_report"}
+GRAPH_FIXTURES = {"final_graph", "final_store", "shacl_report"}
 
 
 def pytest_configure(config):
@@ -50,3 +53,13 @@ def final_graph():
     g = Graph()
     g.parse("build/rdf/03-processed.ttl", format="turtle")
     return g
+
+
+@pytest.fixture(scope="session")
+def final_store():
+    """The built graph in a SPARQL store, laid out as on LINDAS: the triples
+    are in the named graph of the project (lindas.graph of project.yml)."""
+    store = ox.Store()
+    graph = ox.NamedNode(project_config.load()["lindas"]["graph"])
+    store.load(path="build/rdf/03-processed.ttl", format=ox.RdfFormat.TURTLE, to_graph=graph)
+    return store

@@ -163,6 +163,8 @@ To maintain consistency, the releases of this repository must strictly align wit
 - **Official releases:** A GitHub release is *only* created when the document is officially published as an approved standard on the eCH website.
 - **Pre-releases (QS/ÖK):** While the project is in intermediate stages such as quality control (QS) or public consultation (ÖK), we use pre-releases.
 
+Every release and pre-release has a tag that starts with `v` (e.g. `v2.4.1`). Creating the tag publishes the documentation to GitHub Pages; between two releases, the website stays as it is. The graph on LINDAS follows the `main` branch.
+
 For a comprehensive overview of the standardization phases, please refer to the [eCH-0003 guidelines](https://www.ech.ch/de/ech/ech-0003).
 
 ## Contact

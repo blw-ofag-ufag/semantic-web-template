@@ -1,6 +1,6 @@
 """
-Naming conventions of .github/CONTRIBUTING.md: file names, the project
-namespace and the local names of classes and properties.
+Naming conventions: file names (.github/CONTRIBUTING.md), the project
+namespace and the local names of classes and properties (src/rdf/README.md).
 
 Violations are reported as warnings (one per convention), not as failures:
 the conventions are recommendations, and renaming published resources is a
@@ -73,7 +73,7 @@ def qname_function():
 
 
 def test_file_names_are_snake_case():
-    """All files are named in lowercase snake_case (CONTRIBUTING.md, "File naming convention")."""
+    """All files are named in lowercase snake_case (CONTRIBUTING.md, "Conventions")."""
     violations = []
     for path in tracked_files():
         if path.name in CONVENTIONAL_FILES or path.name.startswith("."):
@@ -88,7 +88,7 @@ def test_file_names_are_snake_case():
 def test_project_namespace_follows_convention():
     """
     The project namespace is https://agriculture.ld.admin.ch/{eCH number}/{major version}/
-    and its sub-namespaces add one lowercase segment (CONTRIBUTING.md, "RDF namespace naming convention").
+    and its sub-namespaces add one lowercase segment (src/rdf/README.md, "Naming").
     """
     if not PREFIXES.exists():
         pytest.skip(f"{PREFIXES} not found")
@@ -116,7 +116,7 @@ PROPERTY_TYPES = {RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.An
 def test_class_and_property_names_follow_convention(final_graph):
     """
     Local names of the classes and properties in the project namespace
-    (CONTRIBUTING.md, "RDF resource naming convention"): classes in PascalCase,
+    (src/rdf/README.md, "Naming"): classes in PascalCase,
     properties in camelCase without a leading verb. All other resources
     (individuals, code list entries, shapes, the ontology) are named freely.
     """

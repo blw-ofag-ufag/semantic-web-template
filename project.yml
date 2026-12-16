@@ -46,12 +46,12 @@ dataset:
     it: >-
       Dati dimostrativi per uno standard eCH dimostrativo: brani musicali, album, persone e fatture del database Chinook come linked data.
   keywords:
-    de: [Linked Data, Musik]
-    en: [Linked Data, Music]
-    fr: [Données liées, Musique]
-    it: [Linked Data, Musica]
+    de: [ Linked Data,   Musik   ]
+    en: [ Linked Data,   Music   ]
+    fr: [ Données liées, Musique ]
+    it: [ Linked Data,   Musica  ]
   created: 2026-10-01
   publisher: blw-ofag-ufag
-  themes: [agriculture]       # see https://register.ld.admin.ch/opendataswiss/category/
+  themes: [ agriculture ] # see https://register.ld.admin.ch/opendataswiss/category/
   terms-of-use: Open-Use
   frequency: IRREG

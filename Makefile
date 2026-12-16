@@ -269,5 +269,5 @@ publish: check-publication test ## Test, then replace the graph on LINDAS with t
 
 clean: ## Remove all build artifacts, caches, the virtual environment and generated pages
 	@printf "$(BOLD)[*] Cleaning build artifacts...$(NC)\n"
-	@rm -rf $(BUILD_DIR) $(VENV) docs/*/codelists.md docs/*/entities.md docs/*/glossary.md docs/*/namespaces.md $(QUARTO_METADATA) $(DOCS_DIR)/_extensions/ech/plantuml/cache $(DOCS_DIR)/_extensions/ech/sparql/cache
+	@rm -rf $(BUILD_DIR) $(VENV) docs/*/codelists.md docs/*/entities.md docs/*/glossary.md docs/*/namespaces.md docs/*/index.html docs/*/index.md docs/*/index.docx $(QUARTO_METADATA) $(DOCS_DIR)/_extensions/ech/plantuml/cache $(DOCS_DIR)/_extensions/ech/sparql/cache
 	@find . -path ./.git -prune -o \( -name __pycache__ -o -name .pytest_cache -o -name .quarto -o -name '*_files' -o -name '*_cache' -o -name '*.quarto_ipynb' \) -prune -exec rm -rf {} +

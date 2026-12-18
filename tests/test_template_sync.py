@@ -29,7 +29,8 @@ PATTERNS = [
     "src/rdf/shapes/glossary.shacl.ttl",
     "src/rdf/shapes/codelist.shacl.ttl",
     ".github/workflows/ci.yml",
-    ".github/CONTRIBUTING.md"
+    ".github/CONTRIBUTING.md",
+    ".github/pull_request_template.md"
 ]
 
 # Both tests ask the GitHub API; `make check` leaves them out.

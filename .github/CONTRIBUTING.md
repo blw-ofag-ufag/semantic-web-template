@@ -19,9 +19,9 @@ Once your work is ready:
 
 1. Run `make test`, and `make docs` if the change touches the shapes, the glossary or the documentation.
 2. Open a draft PR against the `main` branch.
-3. Summarize your changes clearly in the description.
-4. Link the PR to the issue it resolves (e.g. `Closes #42`).
-5. Ensure there are no merge conflicts and all tests are passed before you change the status to a standard pull request.
+3. Fill in the description. GitHub pre-fills it with the [pull request template](pull_request_template.md): list what the PR changes under `Changes`, briefly and without naming every edit. The template explains each section and marks the optional ones (`Summary`, `Context`, `Known limitations`, `To do after merging`); delete those you do not need.
+4. Link the issues the PR resolves under `Issues`, one per line (e.g. `- Closes #42`).
+5. Ensure there are no merge conflicts, all tests are passed and every box of the `Checklist` is ticked before you change the status to a standard pull request.
 
 ### Merging and deployment
 

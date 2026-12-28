@@ -11,6 +11,9 @@
     sub-headings](#sec-example-subheading)
   - [<span class="toc-section-number">1.4</span>
     Formatting](#sec-formatting)
+  - [<span class="toc-section-number">1.5</span> UML diagrams](#sec-uml)
+  - [<span class="toc-section-number">1.6</span> Tables from SPARQL
+    queries](#sec-sparql-tables)
 - [<span class="toc-section-number">2</span> Usage
   notes](#sec-usage-notes)
   - [<span class="toc-section-number">2.1</span>
@@ -89,7 +92,7 @@ And write some more text. Maybe even with a pretty image.
 
 <div id="fig-example">
 
-![](https://fastly.picsum.photos/id/653/536/354.jpg?hmac=3InR8I5KmwbdkPHehlM8BMPd_BDHG_RWZkxt_IkeQGY)
+![](https://upload.wikimedia.org/wikipedia/commons/8/84/Mountan_Laurel_Ajax_the_Chinook_dog.jpg)
 
 Figure 1: Always add some text to describe what the image shows. If a
 figure has a caption, it appears in the list of figures. Only the first
@@ -206,11 +209,110 @@ validated as a DCAT catalogue \[DCAT; eCH-0200 3.0.1\] with SHACL
 \[JSON-LD\] and OWL \[OWL 2\], as the Semantic Web \[Berners-Lee 2023\]
 intends.
 
+## UML diagrams
+
+UML diagrams are written as PlantUML code directly in the document and
+drawn when it is rendered, as
+<a href="#fig-model" class="quarto-xref">Figure 3</a> shows. The example
+uses inheritance, an interface, composition and aggregation,
+multiplicities, an enumeration, a package and a note.
+
+<div id="fig-model">
+
+``` plantuml
+skinparam packageStyle rectangle
+hide empty members
+
+abstract class CreativeWork {
+  +name: string
+  +datePublished: date
+}
+class Album {
+  +numTracks: integer
+}
+class Track {
+  +duration: Duration
+  +contentSize: integer
+  +play(): void
+}
+class Artist <<Agent>> {
+  +name: string
+}
+class Genre
+enum MediaType {
+  MPEG
+  AAC
+  MPEG4
+}
+interface Purchasable {
+  +price(): Money
+}
+
+package Sales {
+  class Customer {
+    +name: string
+    -email: string
+  }
+  class Invoice {
+    +date: date
+    +total: Money
+  }
+  class InvoiceLine {
+    +quantity: integer
+  }
+}
+
+CreativeWork <|-- Album
+CreativeWork <|-- Track
+Purchasable <|.. Track
+Album "1" *-- "1..*" Track : contains
+Artist "1" o-- "0..*" Album : byArtist
+Track "0..*" --> "1" Genre : genre
+Track "0..*" --> "1" MediaType : encodingFormat
+Customer "1" -- "0..*" Invoice : places
+Invoice "1" *-- "1..*" InvoiceLine
+InvoiceLine "0..*" --> "1" Track : orderedItem
+
+note right of Purchasable
+  Everything that can be
+  sold implements **price()**.
+end note
+```
+
+Figure 3: Simplified data model as a UML class diagram. The diagram is
+generated from PlantUML code in the document.
+
+</div>
+
+## Tables from SPARQL queries
+
+A table can be created directly from a SPARQL query on the graph, as
+<a href="#tbl-sales" class="quarto-xref">Table 2</a> shows. The headers,
+the alignment and the column widths are set in the header of the code
+block; numbers, dates and IRIs are displayed according to their
+datatype.
+
+<div id="tbl-sales">
+
+Table 2: Tracks and sales per genre. The table is the result of a SPARQL
+query on the graph.
+
+| Genre | Name | Tracks | Revenue (USD) | First sale |
+|:---|:---|---:|---:|---:|
+| [genre:1](https://agriculture.ld.admin.ch/eCH-1234/2/genre/1) | Rock | 1,297 | 826.65 | 2021-01-01 |
+| [genre:7](https://agriculture.ld.admin.ch/eCH-1234/2/genre/7) | Latin | 579 | 382.14 | 2021-01-11 |
+| [genre:3](https://agriculture.ld.admin.ch/eCH-1234/2/genre/3) | Metal | 374 | 261.36 | 2021-01-06 |
+| [genre:4](https://agriculture.ld.admin.ch/eCH-1234/2/genre/4) | Alternative & Punk | 332 | 241.56 | 2021-01-11 |
+| [genre:2](https://agriculture.ld.admin.ch/eCH-1234/2/genre/2) | Jazz | 130 | 79.20 | 2021-01-06 |
+| [genre:19](https://agriculture.ld.admin.ch/eCH-1234/2/genre/19) | TV Shows | 93 | 93.53 | 2022-01-10 |
+
+</div>
+
 # Usage notes
 
 ## Namespaces
 
-<a href="#tbl-namespaces" class="quarto-xref">Table 2</a> lists the
+<a href="#tbl-namespaces" class="quarto-xref">Table 3</a> lists the
 prefixes and namespaces used in this document. A prefix stands for a
 namespace IRI, the common beginning of the IRIs of a vocabulary. The
 Turtle specification describes how such [*prefixed
@@ -219,7 +321,7 @@ names*](https://www.w3.org/TR/turtle/#prefixed-name) are resolved
 
 <div id="tbl-namespaces">
 
-Table 2: Namespaces used in eCH-1234 – Template Quarto Document.
+Table 3: Namespaces used in eCH-1234 – Template Quarto Document.
 
 | Prefix    | Namespace                                             |
 |:----------|:------------------------------------------------------|
@@ -255,7 +357,7 @@ Closed
 Yes (only the listed properties are allowed)
 
 Key figures  
-25 instances with 5 to 7 triples each (5.4 on average)
+25 instances with 3 to 5 triples each (3.4 on average)
 
 Data access  
 [SPARQL
@@ -350,7 +452,7 @@ Closed
 No (further properties are allowed)
 
 Key figures  
-412 instances with 8 to 21 triples each (12.4 on average)
+412 instances with 6 to 19 triples each (10.4 on average)
 
 Data access  
 [SPARQL
@@ -477,7 +579,7 @@ Closed
 No (further properties are allowed)
 
 Key figures  
-347 instances with 5 triples each
+347 instances with 3 triples each
 
 Data access  
 [SPARQL
@@ -543,7 +645,7 @@ Closed
 No (further properties are allowed)
 
 Key figures  
-3503 instances with 10 to 15 triples each (11.1 on average)
+3503 instances with 8 to 13 triples each (9.1 on average)
 
 Data access  
 [SPARQL
@@ -746,7 +848,7 @@ Closed
 Yes (only the listed properties are allowed)
 
 Key figures  
-383 instances with 5 to 10 triples each (5.6 on average)
+383 instances with 3 to 8 triples each (3.6 on average)
 
 Data access  
 [SPARQL
@@ -891,7 +993,7 @@ Closed
 Yes (only the listed properties are allowed)
 
 Key figures  
-67 instances with 6 to 8 triples each (7.5 on average)
+67 instances with 4 to 6 triples each (5.5 on average)
 
 Data access  
 [SPARQL
@@ -1069,7 +1171,7 @@ are the identifiers of the table MediaType of the Chinook database.
 
 <div id="tbl-codelist-mediatypes">
 
-Table 3: Values of the code list Media types.
+Table 4: Values of the code list Media types.
 
 | IRI | Code | Name | Description |
 |:---|:---|:---|:---|
@@ -1090,7 +1192,7 @@ UN/CEFACT common codes or the ISO 4217 currency code.
 
 <div id="tbl-codelist-units">
 
-Table 4: Values of the code list Units.
+Table 5: Values of the code list Units.
 
 | IRI | Code | Name | Description |
 |:---|:---|:---|:---|
@@ -1375,7 +1477,7 @@ repository](https://github.com/blw-ofag-ufag/semantic-web-template/blob/main/src
 
 <div id="tbl-glossary">
 
-Table 5: Glossary of the eCH-1234 standard
+Table 6: Glossary of the eCH-1234 standard
 
 <table>
 <colgroup>

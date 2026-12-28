@@ -11,6 +11,10 @@
     sous-titres](#sec-example-subheading)
   - [<span class="toc-section-number">1.4</span> Mises en
     forme](#sec-formatting)
+  - [<span class="toc-section-number">1.5</span> Diagrammes
+    UML](#sec-uml)
+  - [<span class="toc-section-number">1.6</span> Tableaux issus de
+    requêtes SPARQL](#sec-sparql-tables)
 - [<span class="toc-section-number">2</span> Indications
   d’utilisation](#sec-usage-notes)
   - [<span class="toc-section-number">2.1</span> Espaces de
@@ -93,7 +97,7 @@ Et écrire encore plus de texte. Peut-être même avec une belle image.
 
 <div id="fig-example">
 
-![](https://fastly.picsum.photos/id/653/536/354.jpg?hmac=3InR8I5KmwbdkPHehlM8BMPd_BDHG_RWZkxt_IkeQGY)
+![](https://upload.wikimedia.org/wikipedia/commons/8/84/Mountan_Laurel_Ajax_the_Chinook_dog.jpg)
 
 Figure 1: Ajoutez toujours du texte pour décrire ce que montre l’image.
 Si une illustration a une légende, elle figure dans la table des
@@ -212,11 +216,111 @@ SHACL \[SHACL\] et publiées via SPARQL \[SPARQL\] comme Linked Open Data
 JSON-LD \[JSON-LD\] et OWL \[OWL 2\], comme le prévoit le Web sémantique
 \[Berners-Lee 2023\].
 
+## Diagrammes UML
+
+Les diagrammes UML sont écrits sous forme de code PlantUML directement
+dans le document et dessinés lors du rendu, comme le montre
+<a href="#fig-model" class="quarto-xref">Figure 3</a>. L’exemple utilise
+l’héritage, une interface, la composition et l’agrégation, des
+multiplicités, une énumération, un paquet et une note.
+
+<div id="fig-model">
+
+``` plantuml
+skinparam packageStyle rectangle
+hide empty members
+
+abstract class CreativeWork {
+  +name: string
+  +datePublished: date
+}
+class Album {
+  +numTracks: integer
+}
+class Track {
+  +duration: Duration
+  +contentSize: integer
+  +play(): void
+}
+class Artist <<Agent>> {
+  +name: string
+}
+class Genre
+enum MediaType {
+  MPEG
+  AAC
+  MPEG4
+}
+interface Purchasable {
+  +price(): Money
+}
+
+package Sales {
+  class Customer {
+    +name: string
+    -email: string
+  }
+  class Invoice {
+    +date: date
+    +total: Money
+  }
+  class InvoiceLine {
+    +quantity: integer
+  }
+}
+
+CreativeWork <|-- Album
+CreativeWork <|-- Track
+Purchasable <|.. Track
+Album "1" *-- "1..*" Track : contains
+Artist "1" o-- "0..*" Album : byArtist
+Track "0..*" --> "1" Genre : genre
+Track "0..*" --> "1" MediaType : encodingFormat
+Customer "1" -- "0..*" Invoice : places
+Invoice "1" *-- "1..*" InvoiceLine
+InvoiceLine "0..*" --> "1" Track : orderedItem
+
+note right of Purchasable
+  Everything that can be
+  sold implements **price()**.
+end note
+```
+
+Figure 3: Modèle de données simplifié sous forme de diagramme de classes
+UML. Le diagramme est généré à partir de code PlantUML dans le document.
+
+</div>
+
+## Tableaux issus de requêtes SPARQL
+
+Un tableau peut être créé directement à partir d’une requête SPARQL sur
+le graphe, comme le montre
+<a href="#tbl-sales" class="quarto-xref">Table 2</a>. Les en-têtes,
+l’alignement et la largeur des colonnes sont définis dans l’en-tête du
+bloc de code; les nombres, les dates et les IRI sont affichés selon leur
+type de données.
+
+<div id="tbl-sales">
+
+Table 2: Titres et ventes par genre. Le tableau est le résultat d’une
+requête SPARQL sur le graphe.
+
+| Genre | Nom | Titres | Chiffre d’affaires (USD) | Première vente |
+|:---|:---|---:|---:|---:|
+| [genre:1](https://agriculture.ld.admin.ch/eCH-1234/2/genre/1) | Rock | 1 297 | 826,65 | 01.01.2021 |
+| [genre:7](https://agriculture.ld.admin.ch/eCH-1234/2/genre/7) | Latin | 579 | 382,14 | 11.01.2021 |
+| [genre:3](https://agriculture.ld.admin.ch/eCH-1234/2/genre/3) | Metal | 374 | 261,36 | 06.01.2021 |
+| [genre:4](https://agriculture.ld.admin.ch/eCH-1234/2/genre/4) | Alternative & Punk | 332 | 241,56 | 11.01.2021 |
+| [genre:2](https://agriculture.ld.admin.ch/eCH-1234/2/genre/2) | Jazz | 130 | 79,20 | 06.01.2021 |
+| [genre:19](https://agriculture.ld.admin.ch/eCH-1234/2/genre/19) | TV Shows | 93 | 93,53 | 10.01.2022 |
+
+</div>
+
 # Indications d’utilisation
 
 ## Espaces de noms
 
-Le <a href="#tbl-namespaces" class="quarto-xref">Table 2</a> énumère les
+Le <a href="#tbl-namespaces" class="quarto-xref">Table 3</a> énumère les
 préfixes et les espaces de noms utilisés dans ce document. Un préfixe
 tient lieu d’une IRI d’espace de noms, le début commun des IRI d’un
 vocabulaire. La spécification Turtle décrit comment ces [*prefixed
@@ -225,7 +329,7 @@ names*](https://www.w3.org/TR/turtle/#prefixed-name) sont résolus
 
 <div id="tbl-namespaces">
 
-Table 2: Espaces de noms utilisés dans eCH-1234 – Modèle de document
+Table 3: Espaces de noms utilisés dans eCH-1234 – Modèle de document
 Quarto.
 
 | Préfixe   | Espace de noms                                        |
@@ -267,7 +371,7 @@ Fermée
 Oui (seules les propriétés énumérées sont admises)
 
 Chiffres clés  
-67 instances avec chacune 6 à 8 triplets (7.5 en moyenne)
+67 instances avec chacune 4 à 6 triplets (5.5 en moyenne)
 
 Accès aux données  
 [Service
@@ -370,7 +474,7 @@ Fermée
 Non (d’autres propriétés sont admises)
 
 Chiffres clés  
-347 instances avec chacune 5 triplets
+347 instances avec chacune 3 triplets
 
 Accès aux données  
 [Service
@@ -436,7 +540,7 @@ Fermée
 Non (d’autres propriétés sont admises)
 
 Chiffres clés  
-3503 instances avec chacune 10 à 15 triplets (11.1 en moyenne)
+3503 instances avec chacune 8 à 13 triplets (9.1 en moyenne)
 
 Accès aux données  
 [Service
@@ -585,7 +689,7 @@ Fermée
 Non (d’autres propriétés sont admises)
 
 Chiffres clés  
-412 instances avec chacune 8 à 21 triplets (12.4 en moyenne)
+412 instances avec chacune 6 à 19 triplets (10.4 en moyenne)
 
 Accès aux données  
 [Service
@@ -713,7 +817,7 @@ Fermée
 Oui (seules les propriétés énumérées sont admises)
 
 Chiffres clés  
-25 instances avec chacune 5 à 7 triplets (5.4 en moyenne)
+25 instances avec chacune 3 à 5 triplets (3.4 en moyenne)
 
 Accès aux données  
 [Service
@@ -870,7 +974,7 @@ Fermée
 Oui (seules les propriétés énumérées sont admises)
 
 Chiffres clés  
-383 instances avec chacune 5 à 10 triplets (5.6 en moyenne)
+383 instances avec chacune 3 à 8 triplets (3.6 en moyenne)
 
 Accès aux données  
 [Service
@@ -1087,7 +1191,7 @@ données Chinook.
 
 <div id="tbl-codelist-mediatypes">
 
-Table 3: Valeurs de la liste de codes Types de média.
+Table 4: Valeurs de la liste de codes Types de média.
 
 | IRI | Code | Nom | Description |
 |:---|:---|:---|:---|
@@ -1109,7 +1213,7 @@ valeurs des codes les codes communs UN/CEFACT ou le code de devise ISO
 
 <div id="tbl-codelist-units">
 
-Table 4: Valeurs de la liste de codes Unités.
+Table 5: Valeurs de la liste de codes Unités.
 
 | IRI | Code | Nom | Description |
 |:---|:---|:---|:---|
@@ -1401,7 +1505,7 @@ GitHub](https://github.com/blw-ofag-ufag/semantic-web-template/blob/main/src/rdf
 
 <div id="tbl-glossary">
 
-Table 5: Glossaire de la norme eCH-1234
+Table 6: Glossaire de la norme eCH-1234
 
 <table>
 <colgroup>

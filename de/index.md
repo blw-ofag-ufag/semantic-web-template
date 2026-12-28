@@ -11,6 +11,10 @@
     haben](#sec-example-subheading)
   - [<span class="toc-section-number">1.4</span>
     Formatierungen](#sec-formatting)
+  - [<span class="toc-section-number">1.5</span>
+    UML-Diagramme](#sec-uml)
+  - [<span class="toc-section-number">1.6</span> Tabellen aus
+    SPARQL-Abfragen](#sec-sparql-tables)
 - [<span class="toc-section-number">2</span> Hinweise zur
   Verwendung](#sec-usage-notes)
   - [<span class="toc-section-number">2.1</span>
@@ -91,7 +95,7 @@ Und noch mehr Text schreiben. Vielleicht sogar mit einem schönen Bild.
 
 <div id="fig-example">
 
-![](https://fastly.picsum.photos/id/653/536/354.jpg?hmac=3InR8I5KmwbdkPHehlM8BMPd_BDHG_RWZkxt_IkeQGY)
+![](https://upload.wikimedia.org/wikipedia/commons/8/84/Mountan_Laurel_Ajax_the_Chinook_dog.jpg)
 
 Abbildung 1: Fügen Sie immer etwas Text hinzu, um zu beschreiben, was
 das Bild zeigt. Hat eine Abbildung eine Beschriftung, erscheint sie im
@@ -211,11 +215,110 @@ landwirtschaftliche Kulturen \[eCH-0265 1.0.0\] in JSON-LD \[JSON-LD\]
 und OWL \[OWL 2\] veröffentlicht werden, wie es das Semantic Web
 \[Berners-Lee 2023\] vorsieht.
 
+## UML-Diagramme
+
+UML-Diagramme werden als PlantUML-Code direkt im Dokument geschrieben
+und beim Rendern gezeichnet, wie
+<a href="#fig-model" class="quarto-xref">Abbildung 3</a> zeigt. Das
+Beispiel verwendet Vererbung, eine Schnittstelle, Komposition und
+Aggregation, Multiplizitäten, eine Aufzählung, ein Paket und eine Notiz.
+
+<div id="fig-model">
+
+``` plantuml
+skinparam packageStyle rectangle
+hide empty members
+
+abstract class CreativeWork {
+  +name: string
+  +datePublished: date
+}
+class Album {
+  +numTracks: integer
+}
+class Track {
+  +duration: Duration
+  +contentSize: integer
+  +play(): void
+}
+class Artist <<Agent>> {
+  +name: string
+}
+class Genre
+enum MediaType {
+  MPEG
+  AAC
+  MPEG4
+}
+interface Purchasable {
+  +price(): Money
+}
+
+package Sales {
+  class Customer {
+    +name: string
+    -email: string
+  }
+  class Invoice {
+    +date: date
+    +total: Money
+  }
+  class InvoiceLine {
+    +quantity: integer
+  }
+}
+
+CreativeWork <|-- Album
+CreativeWork <|-- Track
+Purchasable <|.. Track
+Album "1" *-- "1..*" Track : contains
+Artist "1" o-- "0..*" Album : byArtist
+Track "0..*" --> "1" Genre : genre
+Track "0..*" --> "1" MediaType : encodingFormat
+Customer "1" -- "0..*" Invoice : places
+Invoice "1" *-- "1..*" InvoiceLine
+InvoiceLine "0..*" --> "1" Track : orderedItem
+
+note right of Purchasable
+  Everything that can be
+  sold implements **price()**.
+end note
+```
+
+Abbildung 3: Vereinfachtes Datenmodell als UML-Klassendiagramm. Das
+Diagramm wird aus PlantUML-Code im Dokument erzeugt.
+
+</div>
+
+## Tabellen aus SPARQL-Abfragen
+
+Eine Tabelle kann direkt aus einer SPARQL-Abfrage auf den Graphen
+entstehen, wie <a href="#tbl-sales" class="quarto-xref">Tabelle 2</a>
+zeigt. Die Überschriften, die Ausrichtung und die Spaltenbreiten werden
+im Kopf des Codeblocks festgelegt; Zahlen, Daten und IRIs werden ihrem
+Datentyp entsprechend dargestellt.
+
+<div id="tbl-sales">
+
+Tabelle 2: Titel und Verkäufe pro Genre. Die Tabelle ist das Ergebnis
+einer SPARQL-Abfrage auf den Graphen.
+
+| Genre | Name | Titel | Umsatz (USD) | Erster Verkauf |
+|:---|:---|---:|---:|---:|
+| [genre:1](https://agriculture.ld.admin.ch/eCH-1234/2/genre/1) | Rock | 1’297 | 826.65 | 01.01.2021 |
+| [genre:7](https://agriculture.ld.admin.ch/eCH-1234/2/genre/7) | Latin | 579 | 382.14 | 11.01.2021 |
+| [genre:3](https://agriculture.ld.admin.ch/eCH-1234/2/genre/3) | Metal | 374 | 261.36 | 06.01.2021 |
+| [genre:4](https://agriculture.ld.admin.ch/eCH-1234/2/genre/4) | Alternative & Punk | 332 | 241.56 | 11.01.2021 |
+| [genre:2](https://agriculture.ld.admin.ch/eCH-1234/2/genre/2) | Jazz | 130 | 79.20 | 06.01.2021 |
+| [genre:19](https://agriculture.ld.admin.ch/eCH-1234/2/genre/19) | TV Shows | 93 | 93.53 | 10.01.2022 |
+
+</div>
+
 # Hinweise zur Verwendung
 
 ## Namespaces
 
-<a href="#tbl-namespaces" class="quarto-xref">Tabelle 2</a> listet die
+<a href="#tbl-namespaces" class="quarto-xref">Tabelle 3</a> listet die
 Präfixe und Namespaces, die in diesem Dokument verwendet werden. Ein
 Präfix steht stellvertretend für eine Namespace-IRI, den gemeinsamen
 Anfang der IRIs eines Vokabulars. Die Turtle-Spezifikation beschreibt,
@@ -225,7 +328,7 @@ Names*](https://www.w3.org/TR/turtle/#prefixed-name) aufgelöst werden
 
 <div id="tbl-namespaces">
 
-Tabelle 2: In eCH-1234 – Quarto-Dokument als Vorlage verwendete
+Tabelle 3: In eCH-1234 – Quarto-Dokument als Vorlage verwendete
 Namespaces.
 
 | Präfix    | Namespace                                             |
@@ -262,7 +365,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-25 Instanzen mit je 5 bis 7 Tripeln (im Mittel 5.4)
+25 Instanzen mit je 3 bis 5 Tripeln (im Mittel 3.4)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2FeCH-1234%2F2%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3Fname%20%3FpartOf%20%3FalternateName%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fogd%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20%3AGenre%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3ApartOf%20%3FpartOf%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AalternateName%20%3FalternateName%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -353,7 +456,7 @@ Geschlossen
 Nein (weitere Eigenschaften zulässig)
 
 Kennzahlen  
-347 Instanzen mit je 5 Tripeln
+347 Instanzen mit je 3 Tripeln
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3Fname%20%3FbyArtist%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fogd%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20schema%3AMusicAlbum%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AbyArtist%20%3FbyArtist%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -418,7 +521,7 @@ Geschlossen
 Nein (weitere Eigenschaften zulässig)
 
 Kennzahlen  
-3503 Instanzen mit je 10 bis 15 Tripeln (im Mittel 11.1)
+3503 Instanzen mit je 8 bis 13 Tripeln (im Mittel 9.1)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3Fname%20%3FinAlbum%20%3Fauthor%20%3Fgenre%20%3FencodingFormat%20%3Fduration%20%3FcontentSize%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fogd%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20schema%3AMusicRecording%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AinAlbum%20%3FinAlbum%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3Aauthor%20%3Fauthor%20.%20%7D%0A%20%20%3Firi%20schema%3Agenre%20%3Fgenre%20.%0A%20%20%3Firi%20schema%3AencodingFormat%20%3FencodingFormat%20.%0A%20%20%3Firi%20schema%3Aduration%20%3Fduration%20.%0A%20%20%3Firi%20schema%3AcontentSize%20%3FcontentSize%20.%0A%7D%0ALIMIT%201000)
@@ -621,7 +724,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-383 Instanzen mit je 5 bis 10 Tripeln (im Mittel 5.6)
+383 Instanzen mit je 3 bis 8 Tripeln (im Mittel 3.6)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3FgivenName%20%3FfamilyName%20%3Femail%20%3FbirthDate%20%3Faddress%20%3FworksFor%20%3FjobTitle%20%3Fknows%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fogd%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20schema%3APerson%20.%0A%20%20%3Firi%20schema%3AgivenName%20%3FgivenName%20.%0A%20%20%3Firi%20schema%3AfamilyName%20%3FfamilyName%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3Aemail%20%3Femail%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AbirthDate%20%3FbirthDate%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3Aaddress%20%3Faddress%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AworksFor%20%3FworksFor%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AjobTitle%20%3FjobTitle%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3Aknows%20%3Fknows%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -765,7 +868,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-67 Instanzen mit je 6 bis 8 Tripeln (im Mittel 7.5)
+67 Instanzen mit je 4 bis 6 Tripeln (im Mittel 5.5)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3FstreetAddress%20%3FpostalCode%20%3FaddressLocality%20%3FaddressRegion%20%3FaddressCountry%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fogd%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20schema%3APostalAddress%20.%0A%20%20%3Firi%20schema%3AstreetAddress%20%3FstreetAddress%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3ApostalCode%20%3FpostalCode%20.%20%7D%0A%20%20%3Firi%20schema%3AaddressLocality%20%3FaddressLocality%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AaddressRegion%20%3FaddressRegion%20.%20%7D%0A%20%20%3Firi%20schema%3AaddressCountry%20%3FaddressCountry%20.%0A%7D%0ALIMIT%201000)
@@ -951,7 +1054,7 @@ Geschlossen
 Nein (weitere Eigenschaften zulässig)
 
 Kennzahlen  
-412 Instanzen mit je 8 bis 21 Tripeln (im Mittel 12.4)
+412 Instanzen mit je 6 bis 19 Tripeln (im Mittel 10.4)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3Fcustomer%20%3FtotalPaymentDue%20%3FhasPart%20%3FdateCreated%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fogd%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20schema%3AInvoice%20.%0A%20%20%3Firi%20schema%3Acustomer%20%3Fcustomer%20.%0A%20%20%3Firi%20schema%3AtotalPaymentDue%20%3FtotalPaymentDue%20.%0A%20%20%3Firi%20schema%3AhasPart%20%3FhasPart%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AdateCreated%20%3FdateCreated%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -1075,7 +1178,7 @@ Common Codes bzw. der ISO-4217-Währungscode.
 
 <div id="tbl-codelist-units">
 
-Tabelle 3: Werte der Codeliste Einheiten.
+Tabelle 4: Werte der Codeliste Einheiten.
 
 | IRI | Code | Name | Beschreibung |
 |:---|:---|:---|:---|
@@ -1093,7 +1196,7 @@ die Kennungen der Tabelle MediaType der Chinook-Datenbank.
 
 <div id="tbl-codelist-mediatypes">
 
-Tabelle 4: Werte der Codeliste Medientypen.
+Tabelle 5: Werte der Codeliste Medientypen.
 
 | IRI | Code | Name | Beschreibung |
 |:---|:---|:---|:---|
@@ -1382,7 +1485,7 @@ verfügbar, auf [LINDAS](https://lindas.admin.ch/) und im
 
 <div id="tbl-glossary">
 
-Tabelle 5: Glossar des Standards eCH-1234
+Tabelle 6: Glossar des Standards eCH-1234
 
 <table>
 <colgroup>

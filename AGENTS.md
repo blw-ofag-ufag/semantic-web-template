@@ -39,6 +39,7 @@ Always:
 - Change all language versions together: the documents in `docs/` on the same lines, and every text in the RDF files with a tag for each language.
 - Write German in Swiss spelling (ss, never ß).
 - Keep Python code compatible with Python 3.10, which the CI runs.
+- Write the description of a pull request with `.github/pull_request_template.md`. GitHub pre-fills it on the website only, not for `gh pr create --body`.
 
 ## Done
 
@@ -63,6 +64,7 @@ If only network checks fail, for reasons unrelated to the change, the change is 
 | Diagrams, tables from SPARQL queries, figures, shortcodes, citations, changing the layout | [docs/_extensions/ech/README.md](docs/_extensions/ech/README.md) |
 | Adding tests | [tests/README.md](tests/README.md) |
 | Git workflow, conventions, releases | [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) |
+| Describing a pull request | [.github/pull_request_template.md](.github/pull_request_template.md) |
 | Setting up a new project from the template | [CLEANUP.md](CLEANUP.md) |
 
 If you learn something that the next agent would need, propose a line for this file, or for the README it belongs to, in the template repository.
